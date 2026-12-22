@@ -1,0 +1,14 @@
+# grafana - remote state backend template
+# Copy to backend.tf in your environment root and replace every <PLACEHOLDER>.
+# Never commit terraform.tfstate; the state bucket must have versioning and
+# encryption enabled (see aws/modules/state-backend).
+
+terraform {
+  backend "s3" {
+    bucket         = "<STATE_BUCKET_NAME>"
+    key            = "<PROJECT>/<ENVIRONMENT>/grafana.tfstate"
+    region         = "<AWS_REGION>"
+    encrypt        = true
+    dynamodb_table = "<LOCK_TABLE_NAME>"
+  }
+}

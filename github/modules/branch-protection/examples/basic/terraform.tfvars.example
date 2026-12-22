@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+github_owner = "example-org"
+project      = "demo"
+repository   = "acme-demo-dev"

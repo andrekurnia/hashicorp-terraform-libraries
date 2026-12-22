@@ -1,0 +1,43 @@
+# Remote state templates for any provider.
+# This file is documentation only (it is not loaded as long as it keeps the
+# .example suffix). Choose ONE block, save the file as backend.tf, then run:
+#   terraform init -migrate-state
+#
+# Local state (the default for every example in this pack):
+# terraform {
+#   backend "local" {}
+# }
+
+# --- AWS S3 + DynamoDB locking ------------------------------------------------
+# The bucket and lock table can be bootstrapped with aws/modules/state-backend.
+# terraform {
+#   backend "s3" {
+#     bucket         = "<STATE_BUCKET_NAME>"
+#     key            = "<PROJECT>/<ENVIRONMENT>/terraform.tfstate"
+#     region         = "<AWS_REGION>"
+#     dynamodb_table = "<LOCK_TABLE_NAME>"
+#     encrypt        = true
+#     kms_key_id     = "<KMS_KEY_ARN>"
+#   }
+# }
+
+# --- Azure Storage ------------------------------------------------------------
+# Use Entra ID (az login / ARM_USE_OIDC) instead of a storage access key.
+# terraform {
+#   backend "azurerm" {
+#     resource_group_name  = "<STATE_RESOURCE_GROUP>"
+#     storage_account_name = "<STATE_STORAGE_ACCOUNT>"
+#     container_name       = "tfstate"
+#     key                  = "<PROJECT>/<ENVIRONMENT>/terraform.tfstate"
+#     use_azuread_auth     = true
+#   }
+# }
+
+# --- Google Cloud Storage -----------------------------------------------------
+# terraform {
+#   backend "gcs" {
+#     bucket      = "<STATE_BUCKET_NAME>"
+#     prefix      = "<PROJECT>/<ENVIRONMENT>"
+#     encryption_key = "<BASE64_KMS_KEY>" # optional, prefer CMEK on the bucket
+#   }
+# }

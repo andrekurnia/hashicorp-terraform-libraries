@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+zone_id = "00000000000000000000000000000000"

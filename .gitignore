@@ -1,0 +1,30 @@
+# Terraform working directories and local state
+.terraform/
+.terraform.tfstate.lock.info
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Dependency lock files are intentionally ignored in this template pack.
+# Every example is a standalone starting point, so it resolves the newest
+# provider allowed by its "~>" constraint on first init.
+# When you adopt an example as a real root module, REMOVE this line in your
+# own repository and commit .terraform.lock.hcl so upgrades are deliberate.
+.terraform.lock.hcl
+
+# Local variable files (samples are kept as *.tfvars.example)
+*.tfvars
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

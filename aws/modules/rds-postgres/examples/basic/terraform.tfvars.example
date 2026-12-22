@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+# Uses the account's default VPC subnets; no database password lives here
+# because RDS generates it and stores it in Secrets Manager.
+aws_region            = "us-east-1"
+project               = "demo"
+environment           = "dev"
+name_prefix           = "acme-demo"
+deletion_protection   = true
+skip_final_snapshot   = false

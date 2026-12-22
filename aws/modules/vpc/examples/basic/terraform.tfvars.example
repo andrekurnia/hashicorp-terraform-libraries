@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+aws_region         = "us-east-1"
+project            = "demo"
+environment        = "dev"
+name_prefix        = "acme-demo"
+vpc_cidr           = "10.10.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]

@@ -1,0 +1,67 @@
+name: terraform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.17.3"
+  NODE_VERSION: "20"
+
+jobs:
+  static:
+    name: Static checks and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Static validator (no terraform binary needed)
+        run: node tools/validate.mjs --static-only
+
+      - name: Markdown link checker
+        run: node tools/check-links.mjs
+
+  terraform:
+    name: Terraform fmt, validate and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: terraform fmt -check -recursive
+        run: terraform fmt -check -recursive -diff
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: terraform init -backend=false + validate for every module and example
+        run: node tools/validate.mjs
+        env:
+          CHECKPOINT_DISABLE: "1"
+
+      - name: Run terraform test suites (terraform-core examples)
+        run: |
+          cd terraform-core/examples/testing
+          terraform init -backend=false -input=false -no-color
+          terraform test -no-color
+          rm -rf .terraform .terraform.lock.hcl
+
+      - name: TFLint (advisory)
+        continue-on-error: true
+        run: |
+          curl -sS https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+          tflint --init
+          tflint --recursive

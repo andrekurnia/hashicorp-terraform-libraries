@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+project     = "demo"
+name_prefix = "demo-app"
+owner       = "platform-oncall"
+extra_tags  = {}
+# extra_tags takes a map of extra tags, for example:
+#   extra_tags = { cost_center = "cc-0000" }

@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+# This example launches into the account's default VPC and resolves the
+# Amazon Linux 2023 AMI from the public SSM parameter at plan time.
+aws_region  = "us-east-1"
+project     = "demo"
+environment = "dev"
+name_prefix = "acme-demo"

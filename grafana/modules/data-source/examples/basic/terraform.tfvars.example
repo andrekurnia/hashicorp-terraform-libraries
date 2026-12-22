@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+grafana_url  = "http://localhost:3000"
+grafana_auth = "changeme"
+project      = "demo"
+environment  = "dev"
+name_prefix  = "acme-demo"

@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+grafana_url    = "http://localhost:3000"
+grafana_auth   = "changeme"
+project        = "demo"
+environment    = "dev"
+name_prefix    = "acme-obs"
+prometheus_url = "http://prometheus.monitoring.svc:9090"
+oncall_email   = "oncall@example.com"

@@ -1,0 +1,8 @@
+# Copy to backend.tf in a root module and replace the placeholders with the
+# outputs of a gcs-bucket (or the bucket created for state) and a prefix.
+terraform {
+  backend "gcs" {
+    bucket = "<STATE_BUCKET_NAME>"
+    prefix = "<project>/<component>"
+  }
+}

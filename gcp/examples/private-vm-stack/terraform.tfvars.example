@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+# project is your own GCP project ID, for example acme-payments-dev.
+project             = "example-project"
+region              = "us-central1"
+zone                = "us-central1-a"
+environment         = "dev"
+name_prefix         = "acme-demo"
+deletion_protection = true

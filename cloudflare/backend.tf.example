@@ -1,0 +1,14 @@
+# Example: Terraform state for Cloudflare resources.
+# Copy to backend.tf in a root and replace the placeholders.
+# DNS, TLS and firewall configuration should go through review like any other
+# infrastructure, so keep state remote and locked. The s3, azurerm and gcs
+# blocks from terraform-core/backend.tf.example all work unchanged.
+terraform {
+  backend "s3" {
+    bucket         = "<STATE_BUCKET_NAME>"
+    key            = "<PROJECT>/<ENVIRONMENT>/cloudflare.tfstate"
+    region         = "<AWS_REGION>"
+    dynamodb_table = "<LOCK_TABLE_NAME>"
+    encrypt        = true
+  }
+}

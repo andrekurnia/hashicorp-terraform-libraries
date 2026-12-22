@@ -1,0 +1,15 @@
+# Example: store state in any managed object store.
+# Copy to backend.tf in a root and replace the placeholders.
+# Helm releases are recorded in Terraform state (chart, version and values),
+# so keep that state remote, versioned and locked with the rest of your
+# infrastructure. The s3, azurerm and gcs blocks from
+# terraform-core/backend.tf.example all work unchanged.
+terraform {
+  backend "s3" {
+    bucket         = "<STATE_BUCKET_NAME>"
+    key            = "<PROJECT>/<ENVIRONMENT>/helm.tfstate"
+    region         = "<AWS_REGION>"
+    dynamodb_table = "<LOCK_TABLE_NAME>"
+    encrypt        = true
+  }
+}

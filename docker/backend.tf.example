@@ -1,0 +1,15 @@
+# Example: Terraform state for local Docker resources.
+# Copy to backend.tf in a root and replace the placeholders.
+# Local development usually keeps state next to the code (the default), but
+# shared Docker hosts should keep state in the same remote backend as the rest
+# of your platform. The s3, azurerm and gcs blocks from
+# terraform-core/backend.tf.example work unchanged. Never commit *.tfstate.
+terraform {
+  backend "s3" {
+    bucket         = "<STATE_BUCKET_NAME>"
+    key            = "<PROJECT>/<ENVIRONMENT>/docker.tfstate"
+    region         = "<AWS_REGION>"
+    dynamodb_table = "<LOCK_TABLE_NAME>"
+    encrypt        = true
+  }
+}

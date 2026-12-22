@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+project       = "demo"
+environment   = "dev"
+name_prefix   = "acme-demo"
+account_id    = "00000000000000000000000000000000"
+tunnel_secret = "changeme"
+origin_service = "http://localhost:8080"

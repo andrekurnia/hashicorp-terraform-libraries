@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+docker_host = "unix:///var/run/docker.sock"
+project     = "demo"
+environment = "dev"
+name_prefix = "acme-demo"
+host_port   = 8080

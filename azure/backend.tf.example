@@ -1,0 +1,15 @@
+# Copy to backend.tf in a root module and replace the placeholders.
+# The resource group, storage account and container must exist first
+# (see azure/modules/storage-account and azure/modules/resource-group).
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "<STATE_RESOURCE_GROUP>"
+    storage_account_name = "<STATE_STORAGE_ACCOUNT>"
+    container_name       = "tfstate"
+    key                  = "<project>/<component>.tfstate"
+
+    # Authenticate to the state account with Microsoft Entra ID instead of
+    # storage account keys.
+    use_azuread_auth = true
+  }
+}

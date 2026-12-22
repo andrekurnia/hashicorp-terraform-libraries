@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and adjust. Every value below is a placeholder.
+# ami_id is region-specific: replace it with a real Amazon Linux 2023 AMI for
+# your region, for example from the SSM parameter
+# /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64.
+aws_region             = "us-east-1"
+project                = "demo"
+environment            = "dev"
+name_prefix            = "acme-demo"
+vpc_cidr               = "10.20.0.0/16"
+availability_zones     = ["us-east-1a", "us-east-1b"]
+ami_id                 = "ami-00000000000000000"
+instance_type          = "t3.micro"
+app_port               = 8080
+db_instance_class      = "db.t3.micro"
+db_name                = "appdb"
+db_master_username     = "dbadmin"
+db_deletion_protection = true

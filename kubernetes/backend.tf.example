@@ -1,0 +1,15 @@
+# Example: store state in any managed object store.
+# Copy to backend.tf in a root and replace the placeholders.
+# Kubernetes objects are tracked in Terraform state just like cloud resources,
+# so keep that state remote, versioned and locked. Pick whichever backend your
+# organisation already uses; the S3, azurerm and gcs blocks from
+# terraform-core/backend.tf.example all work unchanged.
+terraform {
+  backend "s3" {
+    bucket         = "<STATE_BUCKET_NAME>"
+    key            = "<PROJECT>/<ENVIRONMENT>/kubernetes.tfstate"
+    region         = "<AWS_REGION>"
+    dynamodb_table = "<LOCK_TABLE_NAME>"
+    encrypt        = true
+  }
+}
