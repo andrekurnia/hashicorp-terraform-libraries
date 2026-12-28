@@ -7,7 +7,7 @@ Reusable Terraform modules, runnable examples and a provider guide for Google Cl
 | Area | Modules |
 |---|---|
 | Storage | Private, versioned, public-access-prevented Cloud Storage bucket with optional CMEK. |
-| Network | Custom-mode VPC with mapped subnets, private Google access, flow logs, IAP-only SSH, internal ingress and Cloud NAT. |
+| Network | Custom-mode VPC with mapped subnets, private Google access, flow logs, IAP-only SSH, internal ingress and Cloud NAT; standalone VPC firewall rule sets from a keyed map with an IAP-only SSH default. |
 | Identity | Dedicated keyless service account with project roles and Workload Identity impersonation grants. |
 | Compute | Hardened private Compute Engine instance with OS Login, Shielded VM and an attached service account. |
 | Data | Private Cloud SQL for PostgreSQL with backups, PITR, IAM database authentication and a dedicated private IP range. |
@@ -39,6 +39,7 @@ When a deploy service account impersonates itself across projects, grant it the 
 |---|---|---|
 | `gcs-bucket` | Private bucket: uniform access, enforced public access prevention, versioning, optional CMEK. | [modules/gcs-bucket](modules/gcs-bucket/README.md) |
 | `vpc-network` | VPC, subnets, IAP SSH and internal firewalls, Cloud Router and NAT, flow logs. | [modules/vpc-network](modules/vpc-network/README.md) |
+| `firewall-rules` | Keyed INGRESS/EGRESS firewall rules (allow or deny) on an existing network, plus IAP-only SSH rule. | [modules/firewall-rules](modules/firewall-rules/README.md) |
 | `service-account` | Dedicated service account, project role bindings, Workload Identity grants. | [modules/service-account](modules/service-account/README.md) |
 | `compute-instance` | Private Debian 12 instance, OS Login, Shielded VM, optional service account. | [modules/compute-instance](modules/compute-instance/README.md) |
 | `cloud-sql` | Private PostgreSQL, backups and PITR, IAM auth, private service access range. | [modules/cloud-sql](modules/cloud-sql/README.md) |
@@ -49,6 +50,7 @@ When a deploy service account impersonates itself across projects, grant it the 
 |---|---|---|
 | `gcs-bucket` basic | Private versioned bucket in `US`. | [modules/gcs-bucket/examples/basic](modules/gcs-bucket/examples/basic/README.md) |
 | `vpc-network` basic | VPC with `app` and `data` subnets, NAT and firewalls. | [modules/vpc-network/examples/basic](modules/vpc-network/examples/basic/README.md) |
+| `firewall-rules` basic | Web allow rule and admin egress deny on the default network. | [modules/firewall-rules/examples/basic](modules/firewall-rules/examples/basic/README.md) |
 | `service-account` basic | Keyless service account with one logging role. | [modules/service-account/examples/basic](modules/service-account/examples/basic/README.md) |
 | `compute-instance` basic | VPC plus a private instance reachable through IAP. | [modules/compute-instance/examples/basic](modules/compute-instance/examples/basic/README.md) |
 | `cloud-sql` basic | VPC plus a private PostgreSQL instance. | [modules/cloud-sql/examples/basic](modules/cloud-sql/examples/basic/README.md) |
@@ -85,6 +87,7 @@ Copy [backend.tf.example](backend.tf.example) into a root and replace the placeh
 ## Extending
 
 - Add modules by copying an existing layout (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README.md`, `examples/basic/`), keeping `project` as the GCP project ID and `labels` for tagging.
+- Add `tests/<name>.tftest.hcl` with `mock_provider "google" {}` for plan-time behaviour and variable validation; `terraform test` runs them without credentials (see `modules/firewall-rules/tests/` for an example).
 - Compose new stacks in `examples/` using `../../modules/<name>` sources, as [private-vm-stack](examples/private-vm-stack/README.md) does.
 - For GKE, Cloud Run or shared VPC, add dedicated modules instead of enlarging the existing ones.
 - Related guides: [terraform-core](../terraform-core/README.md) and the use cases in [use-cases/](../use-cases/README.md).

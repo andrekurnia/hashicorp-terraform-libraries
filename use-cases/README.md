@@ -8,15 +8,15 @@ Every snippet uses placeholder values (`<ACCOUNT_ID>`, `<PROJECT_ID>`, `example.
 
 | Tier | Folder | Files | Purpose | Start here if... |
 | --- | --- | --- | --- | --- |
-| Common | [common/](common/) | 18 | One module or two, single provider, ten-minute read | You are new to the module or want the smallest working call |
+| Common | [common/](common/) | 23 | One module or two, single provider, ten-minute read | You are new to the module or want the smallest working call |
 | Mid | [mid/](mid/) | 16 | Several modules composed into a stack, usually a runnable example root | You want a realistic stack with its own root, outputs and verification |
 | Heavy | [heavy/](heavy/) | 14 | Cross-cutting architecture: organizations, CI/CD, state, policy, DR, cost, edge | You are standardising a platform across accounts, clusters or zones |
 
-Total: 48 use-case files (18 common, 16 mid, 14 heavy).
+Total: 53 use-case files (23 common, 16 mid, 14 heavy).
 
 ## Index
 
-### Common (18)
+### Common (23)
 
 | ID | File | Focus | Primary provider |
 | --- | --- | --- | --- |
@@ -38,12 +38,17 @@ Total: 48 use-case files (18 common, 16 mid, 14 heavy).
 | C1.16 | [common/C1.16-grafana-datasource-dashboard.md](common/C1.16-grafana-datasource-dashboard.md) | Data source, folder and dashboard | Grafana |
 | C1.17 | [common/C1.17-first-module-locals-for-each-outputs.md](common/C1.17-first-module-locals-for-each-outputs.md) | First local module: locals, for_each, outputs | terraform-core |
 | C1.18 | [common/C1.18-azure-linux-vm-baseline.md](common/C1.18-azure-linux-vm-baseline.md) | Linux VM with SSH key and no public IP by default | Azure |
+| C1.19 | [common/C1.19-aws-security-group-baseline.md](common/C1.19-aws-security-group-baseline.md) | Keyed security group ingress/egress rules with no ingress by default | AWS |
+| C1.20 | [common/C1.20-aws-application-load-balancer.md](common/C1.20-aws-application-load-balancer.md) | ALB with HTTP forward or HTTPS listener and 301 redirect | AWS |
+| C1.21 | [common/C1.21-kubernetes-network-policy.md](common/C1.21-kubernetes-network-policy.md) | Default-deny network policy with DNS egress and explicit allows | Kubernetes |
+| C1.22 | [common/C1.22-gcp-firewall-rules.md](common/C1.22-gcp-firewall-rules.md) | Keyed VPC firewall rules with IAP-only SSH by default | GCP |
+| C1.23 | [common/C1.23-azure-log-analytics-workspace.md](common/C1.23-azure-log-analytics-workspace.md) | Hardened Log Analytics workspace with retention floor and daily cap | Azure |
 
 ### Mid (16)
 
 | ID | File | Focus | Primary provider |
 | --- | --- | --- | --- |
-| M1.1 | [mid/M1.1-aws-three-tier-web-app.md](mid/M1.1-aws-three-tier-web-app.md) | Three-tier AWS web stack (VPC + EC2 + RDS + S3) | AWS |
+| M1.1 | [mid/M1.1-aws-three-tier-web-app.md](mid/M1.1-aws-three-tier-web-app.md) | Three-tier AWS web stack (VPC + ALB + EC2 + RDS) | AWS |
 | M1.2 | [mid/M1.2-azure-private-app-stack.md](mid/M1.2-azure-private-app-stack.md) | Private Azure resource group, VNet and VM stack | Azure |
 | M1.3 | [mid/M1.3-gcp-private-vm-stack.md](mid/M1.3-gcp-private-vm-stack.md) | Private GCP VM behind IAP with Cloud NAT | GCP |
 | M1.4 | [mid/M1.4-kubernetes-app-platform.md](mid/M1.4-kubernetes-app-platform.md) | Namespace, RBAC, deployment and service | Kubernetes |
@@ -95,10 +100,10 @@ Counted by each file's primary provider (secondary providers mentioned inside a 
 
 | Provider | Common | Mid | Heavy | Total | Where |
 | --- | --- | --- | --- | --- | --- |
-| AWS | 6 | 4 | 7 | 17 | C1.1-C1.6, M1.1, M1.7, M1.11, M1.12, H1.1, H1.3, H1.4, H1.8-H1.11 |
-| Azure | 3 | 2 | 0 | 5 | C1.7, C1.8, C1.18, M1.2, M1.14 (also referenced in H1.8, H1.9, H1.11) |
-| GCP | 2 | 2 | 0 | 4 | C1.9, C1.10, M1.3, M1.16 (also referenced in H1.8, H1.9, H1.11) |
-| Kubernetes | 2 | 2 | 1 | 5 | C1.11, C1.12, M1.4, M1.5, H1.12 |
+| AWS | 8 | 4 | 7 | 19 | C1.1-C1.6, C1.19, C1.20, M1.1, M1.7, M1.11, M1.12, H1.1, H1.3, H1.4, H1.8-H1.11 |
+| Azure | 4 | 2 | 0 | 6 | C1.7, C1.8, C1.18, C1.23, M1.2, M1.14 (also referenced in H1.8, H1.9, H1.11) |
+| GCP | 3 | 2 | 0 | 5 | C1.9, C1.10, C1.22, M1.3, M1.16 (also referenced in H1.8, H1.9, H1.11) |
+| Kubernetes | 3 | 2 | 1 | 6 | C1.11, C1.12, C1.21, M1.4, M1.5, H1.12 |
 | Docker | 1 | 1 | 0 | 2 | C1.13, M1.6 |
 | Cloudflare | 1 | 2 | 1 | 4 | C1.14, M1.9, M1.15, H1.14 |
 | GitHub | 1 | 1 | 1 | 3 | C1.15, M1.8, H1.5 |

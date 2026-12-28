@@ -23,6 +23,9 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
+# Generated documentation site (tools/build-site.mjs)
+site/
+
 # OS and editor noise
 .DS_Store
 Thumbs.db

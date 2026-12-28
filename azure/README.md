@@ -11,6 +11,7 @@ Reusable Terraform modules, runnable examples and a provider guide for Microsoft
 | Compute | Hardened Ubuntu 22.04 VM with SSH-key-only login, Trusted Launch and an NSG that allows only listed SSH sources. |
 | Storage | Private, TLS-only storage account with versioning, soft delete, Entra-only auth and private containers. |
 | Secrets | RBAC-authorized, firewall-restricted key vault with purge protection and Secrets User assignments. |
+| Monitoring | Hardened Log Analytics workspace: shared-key auth disabled, public ingestion/query off, 30-day retention floor and optional daily cap. |
 
 The `examples/vm-stack` root composes the resource group, network and VM modules into one private stack.
 
@@ -43,6 +44,7 @@ The provider block only needs `features {}`; credentials come from the environme
 | `linux-vm` | Private Ubuntu 22.04 VM, Trusted Launch, SSH-key-only, NSG for listed CIDRs. | [modules/linux-vm](modules/linux-vm/README.md) |
 | `storage-account` | Hardened storage account, Entra-only auth, versioning, private containers. | [modules/storage-account](modules/storage-account/README.md) |
 | `key-vault` | RBAC key vault with firewall, purge protection and Secrets User grants. | [modules/key-vault](modules/key-vault/README.md) |
+| `log-analytics` | Log Analytics workspace with Entra-only auth, private ingestion/query defaults, retention and quota guardrails. | [modules/log-analytics](modules/log-analytics/README.md) |
 
 ## Examples
 
@@ -53,6 +55,7 @@ The provider block only needs `features {}`; credentials come from the environme
 | `linux-vm` basic | Resource group + VNet + private Ubuntu VM. | [modules/linux-vm/examples/basic](modules/linux-vm/examples/basic/README.md) |
 | `storage-account` basic | Private storage account with two containers. | [modules/storage-account/examples/basic](modules/storage-account/examples/basic/README.md) |
 | `key-vault` basic | RBAC key vault with default-deny firewall. | [modules/key-vault/examples/basic](modules/key-vault/examples/basic/README.md) |
+| `log-analytics` basic | Resource group + hardened workspace with a 5 GB daily cap. | [modules/log-analytics/examples/basic](modules/log-analytics/examples/basic/README.md) |
 | `vm-stack` | Resource group + VNet + private VM in one root. | [examples/vm-stack](examples/vm-stack/README.md) |
 
 ## Before you apply
@@ -85,6 +88,7 @@ Copy [backend.tf.example](backend.tf.example) into a root and replace the placeh
 ## Extending
 
 - Add modules by copying the layout of an existing one (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README.md`, `examples/basic/`) and keeping the same naming, tagging and validation conventions.
+- Add `tests/<name>.tftest.hcl` with `mock_provider "azurerm" {}` for plan-time behaviour and variable validation; `terraform test` runs them without credentials (see `modules/log-analytics/tests/` for an example).
 - Compose new stacks in `examples/` with `../../modules/<name>` sources, as [vm-stack](examples/vm-stack/README.md) does.
 - For Azure-specific features (private endpoints, Bastion, AKS) create new modules rather than growing the existing ones; keep each module single-purpose.
 - Related guides: [terraform-core](../terraform-core/README.md) and the use cases in [use-cases/](../use-cases/README.md).

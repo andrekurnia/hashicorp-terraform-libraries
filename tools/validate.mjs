@@ -457,6 +457,14 @@ function checkRoot(dir) {
   }
 
   for (const f of Object.keys(info.rawByFile)) scanSecrets(`${label}/${f}`, info.rawByFile[f]);
+  const testsDir = join(dir, "tests");
+  if (isDir(testsDir)) {
+    for (const f of readdirSync(testsDir).filter((x) => x.endsWith(".tftest.hcl")).sort()) {
+      const t = read(join(testsDir, f));
+      scanCommon(`${label}/tests/${f}`, t);
+      scanSecrets(`${label}/tests/${f}`, t);
+    }
+  }
   return info;
 }
 
@@ -676,7 +684,10 @@ if (STATIC_ONLY) {
 
     const tmp = mkdtempSync(join(tmpdir(), "tf-validate-"));
     const roots = [...moduleDirs.map((m) => m.dir), ...exampleDirs.map((e) => e.dir)];
+    const suites = roots.filter((dir) => isDir(join(dir, "tests")) && readdirSync(join(dir, "tests")).some((f) => f.endsWith(".tftest.hcl")));
     let okCount = 0;
+    let testOk = 0;
+    let testRuns = 0;
     try {
       for (const dir of roots) {
         const label = rel(dir);
@@ -701,6 +712,17 @@ if (STATIC_ONLY) {
           if (val.status !== 0) {
             err(`${label}: terraform validate failed:\n${tail((val.stdout || "") + (val.stderr || ""), 12)}`);
             failed = true;
+          } else if (suites.includes(dir)) {
+            const tst = spawnSync(tf, ["test", "-no-color"], { cwd: dir, env, encoding: "utf8" });
+            const out = (tst.stdout || "") + (tst.stderr || "");
+            const tailLines = tail(out, 20);
+            if (tst.status !== 0) {
+              err(`${label}: terraform test failed:\n${tailLines}`);
+              failed = true;
+            } else {
+              testOk++;
+              testRuns += (out.match(/^\s+run ".*"\.\.\. pass$/gm) || []).length;
+            }
           }
         }
         if (!lockExisted && existsSync(lockPath)) rmSync(lockPath, { force: true });
@@ -711,6 +733,7 @@ if (STATIC_ONLY) {
       rmSync(tmp, { recursive: true, force: true });
     }
     console.log(`terraform validate: ${okCount}/${roots.length} roots passed`);
+    if (suites.length) console.log(`terraform test: ${testOk}/${suites.length} suites passed (${testRuns} run blocks)`);
   }
 }
 

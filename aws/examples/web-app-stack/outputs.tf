@@ -3,6 +3,21 @@ output "vpc_id" {
   value       = module.vpc.vpc_id
 }
 
+output "alb_arn" {
+  description = "ARN of the Application Load Balancer in front of the web tier."
+  value       = module.alb.alb_arn
+}
+
+output "alb_dns_name" {
+  description = "DNS name of the load balancer. Internal unless certificate_arn makes it internet-facing."
+  value       = module.alb.alb_dns_name
+}
+
+output "alb_target_group_arn" {
+  description = "ARN of the target group that receives web traffic from the load balancer."
+  value       = module.alb.target_group_arn
+}
+
 output "web_instance_id" {
   description = "ID of the web tier EC2 instance."
   value       = module.web.instance_id

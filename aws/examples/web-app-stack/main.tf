@@ -19,6 +19,51 @@ module "vpc" {
   single_nat_gateway = true
 }
 
+module "alb_security_group" {
+  source = "../../modules/security-group"
+
+  project     = var.project
+  environment = var.environment
+  name_prefix = var.name_prefix
+  sg_suffix   = "alb"
+  description = "Load balancer ingress for the web tier"
+  vpc_id      = module.vpc.vpc_id
+
+  ingress_rules = {
+    http = {
+      description = "HTTP from allowed clients; redirects to HTTPS when certificate_arn is set"
+      ip_protocol = "tcp"
+      from_port   = 80
+      to_port     = 80
+      cidr_ipv4   = var.alb_ingress_cidr
+    }
+    https = {
+      description = "HTTPS from allowed clients; listener exists only when certificate_arn is set"
+      ip_protocol = "tcp"
+      from_port   = 443
+      to_port     = 443
+      cidr_ipv4   = var.alb_ingress_cidr
+    }
+  }
+}
+
+module "alb" {
+  source = "../../modules/alb"
+
+  project            = var.project
+  environment        = var.environment
+  name_prefix        = var.name_prefix
+  vpc_id             = module.vpc.vpc_id
+  subnet_ids         = module.vpc.public_subnet_ids
+  security_group_ids = [module.alb_security_group.security_group_id]
+
+  internal                   = var.certificate_arn == null
+  certificate_arn            = var.certificate_arn
+  target_port                = var.app_port
+  health_check_path          = var.health_check_path
+  enable_deletion_protection = var.alb_deletion_protection
+}
+
 module "web" {
   source = "../../modules/ec2-baseline"
 
@@ -31,16 +76,22 @@ module "web" {
   subnet_id       = module.vpc.private_subnet_ids[0]
   vpc_id          = module.vpc.vpc_id
   enable_ssm      = true
+}
 
-  ingress_rules = {
-    app-from-vpc = {
-      description = "Application port from inside the VPC"
-      ip_protocol = "tcp"
-      from_port   = var.app_port
-      to_port     = var.app_port
-      cidr_ipv4   = var.vpc_cidr
-    }
-  }
+resource "aws_vpc_security_group_ingress_rule" "web_from_alb" {
+  security_group_id            = module.web.security_group_id
+  description                  = "Application port from the load balancer security group"
+  ip_protocol                  = "tcp"
+  from_port                    = var.app_port
+  to_port                      = var.app_port
+  referenced_security_group_id = module.alb_security_group.security_group_id
+  tags                         = merge(local.tags, { Name = "${var.name_prefix}-${var.environment}-web-from-alb" })
+}
+
+resource "aws_lb_target_group_attachment" "web" {
+  target_group_arn = module.alb.target_group_arn
+  target_id        = module.web.instance_id
+  port             = var.app_port
 }
 
 resource "aws_security_group" "db" {

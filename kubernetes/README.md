@@ -8,6 +8,7 @@ Reusable Terraform modules, runnable examples and a provider guide for Kubernete
 |---|---|
 | Namespaces | Namespace with standard labels, optional ResourceQuota and LimitRange. |
 | Identity | Least-privilege ServiceAccount with a namespaced Role and RoleBinding. |
+| Network | Default-deny NetworkPolicies (ingress and optional egress), DNS egress allowance and keyed allow-ingress policies. |
 | Workloads | Hardened Deployment with probes and limits, plus a Service in front of it. |
 
 The `examples/app-platform` root composes namespace, RBAC and workload modules into one root.
@@ -37,6 +38,7 @@ Use `kubernetes` for individual objects and `kubectl`-style server-side apply on
 |---|---|---|
 | `namespace` | Namespace with standard labels, optional ResourceQuota and LimitRange. | [modules/namespace](modules/namespace/README.md) |
 | `rbac` | ServiceAccount, namespaced Role with explicit rules and RoleBinding. | [modules/rbac](modules/rbac/README.md) |
+| `network-policy` | Default-deny ingress/egress policies, DNS egress rule and keyed allow-ingress policies. | [modules/network-policy](modules/network-policy/README.md) |
 | `workload` | Hardened Deployment, probes, limits and Service. | [modules/workload](modules/workload/README.md) |
 
 ## Examples
@@ -45,6 +47,7 @@ Use `kubernetes` for individual objects and `kubectl`-style server-side apply on
 |---|---|---|
 | `namespace` basic | Namespace with quota and LimitRange. | [modules/namespace/examples/basic](modules/namespace/examples/basic/README.md) |
 | `rbac` basic | Namespace plus a read-only ServiceAccount and Role. | [modules/rbac/examples/basic](modules/rbac/examples/basic/README.md) |
+| `network-policy` basic | Namespace with default-deny ingress/egress, DNS egress and one allow rule. | [modules/network-policy/examples/basic](modules/network-policy/examples/basic/README.md) |
 | `workload` basic | Namespace plus a hardened nginx Deployment and Service. | [modules/workload/examples/basic](modules/workload/examples/basic/README.md) |
 | `app-platform` | Namespace + RBAC + workload in one root. | [examples/app-platform](examples/app-platform/README.md) |
 
@@ -76,6 +79,7 @@ Copy [backend.tf.example](backend.tf.example) into a root and replace the placeh
 ## Extending
 
 - Add modules by copying an existing layout (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `README.md`, `examples/basic/`), keeping `project`, `environment`, `name_prefix` and `labels`.
+- Add `tests/<name>.tftest.hcl` with `mock_provider "kubernetes" {}` for plan-time behaviour and variable validation; `terraform test` runs them without a cluster (see `modules/network-policy/tests/` for an example).
 - Compose new stacks in `examples/` using `../../modules/<name>` sources, as [app-platform](examples/app-platform/README.md) does.
 - For Helm-managed charts use the [helm](../helm/README.md) folder; for cluster provisioning use your cloud provider's folder ([aws](../aws/README.md), [azure](../azure/README.md), [gcp](../gcp/README.md)).
 - Related guides: [terraform-core](../terraform-core/README.md) and the use cases in [use-cases/](../use-cases/README.md).

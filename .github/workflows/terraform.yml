@@ -11,15 +11,16 @@ permissions:
 env:
   TF_VERSION: "1.17.3"
   NODE_VERSION: "20"
+  GITLEAKS_VERSION: "8.30.1"
 
 jobs:
   static:
-    name: Static checks and links
+    name: Static checks, links and Markdown lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
@@ -29,13 +30,33 @@ jobs:
       - name: Markdown link checker
         run: node tools/check-links.mjs
 
+      - name: Markdown lint
+        run: node tools/lint-markdown.mjs
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: ${{ env.GITLEAKS_VERSION }}
+
   terraform:
-    name: Terraform fmt, validate and lint
+    name: Terraform fmt, validate, test and lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
@@ -43,16 +64,16 @@ jobs:
       - name: terraform fmt -check -recursive
         run: terraform fmt -check -recursive -diff
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: terraform init -backend=false + validate for every module and example
+      - name: terraform init -backend=false + validate for every module and example, then terraform test suites
         run: node tools/validate.mjs
         env:
           CHECKPOINT_DISABLE: "1"
 
-      - name: Run terraform test suites (terraform-core examples)
+      - name: Run terraform test suite for the terraform-core testing example
         run: |
           cd terraform-core/examples/testing
           terraform init -backend=false -input=false -no-color

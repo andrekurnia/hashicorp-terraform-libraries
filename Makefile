@@ -5,15 +5,17 @@ TERRAFORM ?= terraform
 NODE ?= node
 ROOTS := $(shell find . -name versions.tf -not -path "./.terraform/*" -not -path "*/node_modules/*" | sort | xargs -n1 dirname)
 
-.PHONY: help fmt validate lint check links test
+.PHONY: help fmt validate lint check links markdown site test
 
 help:
 	@echo "make fmt       - terraform fmt -recursive (rewrites files)"
 	@echo "make validate  - terraform init -backend=false + validate for every module and example"
 	@echo "make lint      - tflint --recursive when tflint is installed (SKIPPED otherwise)"
-	@echo "make check     - static validator + Markdown link checker (no terraform binary needed)"
+	@echo "make check     - static validator + Markdown link checker + Markdown lint (no terraform binary needed)"
 	@echo "make links     - Markdown link checker only"
-	@echo "make test      - validator with static checks + terraform fmt/validate when available"
+	@echo "make markdown  - Markdown lint only (tabs, trailing whitespace, blank lines, fence languages)"
+	@echo "make site      - build the static documentation site into site/"
+	@echo "make test      - validator with static checks + terraform fmt/validate/test when available"
 
 fmt:
 	$(TERRAFORM) fmt -recursive
@@ -34,9 +36,16 @@ lint:
 check:
 	$(NODE) tools/validate.mjs --static-only
 	$(NODE) tools/check-links.mjs
+	$(NODE) tools/lint-markdown.mjs
 
 links:
 	$(NODE) tools/check-links.mjs
+
+markdown:
+	$(NODE) tools/lint-markdown.mjs
+
+site:
+	$(NODE) tools/build-site.mjs
 
 test:
 	$(NODE) tools/validate.mjs

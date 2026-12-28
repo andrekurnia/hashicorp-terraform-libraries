@@ -81,7 +81,7 @@ variable "instance_type" {
 }
 
 variable "app_port" {
-  description = "TCP port the application listens on inside the VPC."
+  description = "TCP port the application listens on inside the VPC, used as the target group port and the only port opened to the load balancer."
   type        = number
   default     = 8080
 
@@ -89,6 +89,45 @@ variable "app_port" {
     condition     = var.app_port >= 1 && var.app_port <= 65535
     error_message = "app_port must be between 1 and 65535."
   }
+}
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN for the HTTPS listener. When null the load balancer is internal and HTTP-only; when set it becomes internet-facing with HTTPS on 443 and an HTTP 301 redirect."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.certificate_arn == null || can(regex("^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:certificate/[A-Za-z0-9-]+$", var.certificate_arn))
+    error_message = "certificate_arn must be null or an ACM certificate ARN like arn:aws:acm:us-east-1:000000000000:certificate/00000000-0000-0000-0000-000000000000."
+  }
+}
+
+variable "alb_ingress_cidr" {
+  description = "IPv4 CIDR allowed to reach the load balancer on ports 80 and 443. Keep 0.0.0.0/0 only for the internet-facing HTTPS listener; narrow it for internal use."
+  type        = string
+  default     = "0.0.0.0/0"
+
+  validation {
+    condition     = can(cidrhost(var.alb_ingress_cidr, 0)) && can(regex("^([0-9]{1,3}\\.){3}[0-9]{1,3}/([0-9]|[12][0-9]|3[0-2])$", var.alb_ingress_cidr))
+    error_message = "alb_ingress_cidr must be a valid IPv4 CIDR block such as 203.0.113.0/24."
+  }
+}
+
+variable "health_check_path" {
+  description = "HTTP path the target group health check requests on the web instance. It must answer with a 200-399 status without authentication."
+  type        = string
+  default     = "/"
+
+  validation {
+    condition     = can(regex("^/[A-Za-z0-9/_.-]*$", var.health_check_path))
+    error_message = "health_check_path must start with / and contain only URL path characters."
+  }
+}
+
+variable "alb_deletion_protection" {
+  description = "Block accidental deletion of the load balancer. Set to false and apply before running terraform destroy."
+  type        = bool
+  default     = true
 }
 
 variable "db_instance_class" {

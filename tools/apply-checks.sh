@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Shell wrapper around the same checks as the Makefile.
-# Usage: tools/apply-checks.sh [fmt|validate|lint|check|links|test]
+# Usage: tools/apply-checks.sh [fmt|validate|lint|check|links|markdown|site|test]
 #   fmt       terraform fmt -recursive
 #   validate  terraform init -backend=false + terraform validate for every module and example
 #   lint      tflint --recursive when tflint is installed (SKIPPED otherwise)
-#   check     static validator + Markdown link checker (no terraform binary needed)
+#   check     static validator + Markdown link checker + Markdown lint (no terraform binary needed)
 #   links     Markdown link checker only
-#   test      static checks + terraform fmt/validate when the terraform binary exists
+#   markdown  Markdown lint only
+#   site      build the static documentation site into site/
+#   test      static checks + terraform fmt/validate/test when the terraform binary exists
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -74,11 +76,22 @@ cmd_check() {
   node_bin="$(find_node)"
   "$node_bin" tools/validate.mjs --static-only
   "$node_bin" tools/check-links.mjs
+  "$node_bin" tools/lint-markdown.mjs
 }
 
 cmd_links() {
   need_node
   "$(find_node)" tools/check-links.mjs
+}
+
+cmd_markdown() {
+  need_node
+  "$(find_node)" tools/lint-markdown.mjs
+}
+
+cmd_site() {
+  need_node
+  "$(find_node)" tools/build-site.mjs
 }
 
 cmd_test() {
@@ -92,9 +105,11 @@ case "${1:-test}" in
   lint) cmd_lint ;;
   check) cmd_check ;;
   links) cmd_links ;;
+  markdown) cmd_markdown ;;
+  site) cmd_site ;;
   test) cmd_test ;;
   *)
-    echo "Usage: $0 [fmt|validate|lint|check|links|test]" >&2
+    echo "Usage: $0 [fmt|validate|lint|check|links|markdown|site|test]" >&2
     exit 2
     ;;
 esac
