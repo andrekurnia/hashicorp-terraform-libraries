@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `gcp/modules/firewall-rules` - map-driven `google_compute_firewall` rules plus an optional IAP-only SSH rule for an existing VPC.
 - `azure/modules/log-analytics` - Log Analytics workspace with local authentication disabled and public ingestion/query off by default.
 - Use cases `C1.19` to `C1.23` covering the five new modules; `aws/examples/web-app-stack` now includes a public ALB tier.
+- Use cases `C1.24` to `C1.27`: private Cloud SQL on GCP with IAM auth, building and running a Docker image with Terraform, a hardened Kubernetes Deployment and Service, and Cloudflare custom WAF rules.
+- Use cases `M1.17` to `M1.19`: an internet-facing AWS ALB behind Cloudflare with strict TLS and WAF, a Kubernetes ingress with cert-manager and default-deny NetworkPolicy, and a private GCP web tier with Cloud SQL on private IP.
+- Use cases `H1.15` to `H1.17`: Azure management groups with policy assignments and provider aliases per subscription, GCP folders/projects with org policies, and GitHub Actions OIDC federation to AWS, GCP and Azure. The use-case index now holds 63 files (27 common, 19 mid, 17 heavy).
 - `terraform test` suites (`tests/*.tftest.hcl`) using `mock_provider` for modules with real validation and naming logic.
 - Community files: `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CODEOWNERS`, issue and pull request templates, `.editorconfig` and Dependabot for GitHub Actions.
 - `tools/lint-markdown.mjs` - stdlib-only Markdown hygiene checks.

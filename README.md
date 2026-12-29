@@ -1,8 +1,8 @@
 # terraform-libraries
 
-A multi-provider Terraform template pack: small, secure-by-default modules for AWS, Azure, GCP, Kubernetes, Helm, Docker, Cloudflare, GitHub and Grafana, plus a provider-agnostic core, runnable example roots, and 53 end-to-end use cases that compose them.
+A multi-provider Terraform template pack: small, secure-by-default modules for AWS, Azure, GCP, Kubernetes, Helm, Docker, Cloudflare, GitHub and Grafana, plus a provider-agnostic core, runnable example roots, and 63 end-to-end use cases that compose them.
 
-**10 provider folders · 42 modules · 56 example roots · 53 use cases**
+**10 provider folders · 42 modules · 56 example roots · 63 use cases**
 
 Everything in this repository is a static template. Nothing is applied by its authors, no state or credentials are included, and every value that would identify a real account, domain or secret is a placeholder (`<ACCOUNT_ID>`, `<PROJECT_ID>`, `example.com`, `00000000000000000000000000000000`, `203.0.113.10`).
 
@@ -51,7 +51,7 @@ flowchart TB
 | [cloudflare/](cloudflare/README.md) | 4 | 5 | `dns-record`, `zone-tls`, `waf-ruleset`, `tunnel` and the `zone-hardening` root |
 | [github/](github/README.md) | 3 | 4 | `repository`, `branch-protection`, `team` and the `repo-hardening` root |
 | [grafana/](grafana/README.md) | 3 | 4 | `data-source`, `folder-dashboard`, `alerting` and the `observability-stack` root |
-| [use-cases/](use-cases/README.md) | - | - | 53 recipes: 23 common, 16 mid, 14 heavy, each with the same nine sections |
+| [use-cases/](use-cases/README.md) | - | - | 63 recipes: 27 common, 19 mid, 17 heavy, each with the same nine sections |
 | [tools/](tools/validate.mjs) | - | - | Stdlib-only validator (`validate.mjs`), Markdown link checker (`check-links.mjs`), Markdown lint (`lint-markdown.mjs`), static docs site generator (`build-site.mjs`), helper script (`apply-checks.sh`) |
 | [.github/workflows/terraform.yml](.github/workflows/terraform.yml) | - | - | CI: static checks, link check, Markdown lint, gitleaks secret scan, `terraform fmt -check`, `terraform validate`, module `terraform test` suites, advisory TFLint |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | - | - | Builds the static documentation site from Markdown and deploys it to GitHub Pages on every push to `main` |
@@ -64,19 +64,19 @@ Each provider folder has its own `README.md`, a `backend.tf.example` remote-stat
 | --- | --- |
 | Learn Terraform state, modules, workspaces, testing or CI patterns | [terraform-core/docs/](terraform-core/README.md) and [terraform-core/examples/](terraform-core/README.md) |
 | Create a VPC, subnet, NAT, security baseline or security groups on AWS | [aws/](aws/README.md) — [C1.2](use-cases/common/C1.2-vpc-public-private-subnets.md), [C1.4](use-cases/common/C1.4-ec2-instance-baseline.md), [C1.19](use-cases/common/C1.19-aws-security-group-baseline.md) |
-| Put an ALB in front of my application on AWS | [aws/](aws/README.md) — [C1.20](use-cases/common/C1.20-aws-application-load-balancer.md), [M1.1](use-cases/mid/M1.1-aws-three-tier-web-app.md) |
+| Put an ALB in front of my application on AWS | [aws/](aws/README.md) — [C1.20](use-cases/common/C1.20-aws-application-load-balancer.md), [M1.1](use-cases/mid/M1.1-aws-three-tier-web-app.md), [M1.17](use-cases/mid/M1.17-aws-alb-cloudflare-edge.md) |
 | Create a private bucket, IAM role, RDS database or OIDC role on AWS | [aws/](aws/README.md) — [C1.1](use-cases/common/C1.1-private-s3-bucket.md), [C1.3](use-cases/common/C1.3-least-privilege-iam-role.md), [C1.5](use-cases/common/C1.5-managed-postgresql-rds.md), [M1.7](use-cases/mid/M1.7-github-actions-oidc-keyless-cicd.md) |
-| Build a resource group, VNet, VM, storage account, Key Vault or Log Analytics workspace on Azure | [azure/](azure/README.md) — [C1.7](use-cases/common/C1.7-azure-resource-group-vnet-nsg.md), [C1.8](use-cases/common/C1.8-azure-storage-private-containers.md), [C1.18](use-cases/common/C1.18-azure-linux-vm-baseline.md), [C1.23](use-cases/common/C1.23-azure-log-analytics-workspace.md), [M1.14](use-cases/mid/M1.14-azure-key-vault-secrets.md) |
-| Build a VPC, GCS bucket, private VM, Cloud SQL, firewall rules or least-privilege service account on GCP | [gcp/](gcp/README.md) — [C1.9](use-cases/common/C1.9-gcp-private-gcs-bucket.md), [C1.10](use-cases/common/C1.10-gcp-vpc-subnets-nat.md), [C1.22](use-cases/common/C1.22-gcp-firewall-rules.md), [M1.3](use-cases/mid/M1.3-gcp-private-vm-stack.md), [M1.16](use-cases/mid/M1.16-gcp-least-privilege-service-accounts.md) |
-| Give a team a namespace, quota, RBAC, network policies and a workload on Kubernetes | [kubernetes/](kubernetes/README.md) — [C1.11](use-cases/common/C1.11-kubernetes-namespace-rbac.md), [C1.21](use-cases/common/C1.21-kubernetes-network-policy.md), [M1.4](use-cases/mid/M1.4-kubernetes-app-platform.md), [H1.12](use-cases/heavy/H1.12-kubernetes-fleet-baseline.md) |
+| Build a resource group, VNet, VM, storage account, Key Vault or Log Analytics workspace on Azure | [azure/](azure/README.md) — [C1.7](use-cases/common/C1.7-azure-resource-group-vnet-nsg.md), [C1.8](use-cases/common/C1.8-azure-storage-private-containers.md), [C1.18](use-cases/common/C1.18-azure-linux-vm-baseline.md), [C1.23](use-cases/common/C1.23-azure-log-analytics-workspace.md), [M1.14](use-cases/mid/M1.14-azure-key-vault-secrets.md), [H1.15](use-cases/heavy/H1.15-azure-multi-subscription-landing-zone.md) |
+| Build a VPC, GCS bucket, private VM, Cloud SQL, firewall rules or least-privilege service account on GCP | [gcp/](gcp/README.md) — [C1.9](use-cases/common/C1.9-gcp-private-gcs-bucket.md), [C1.10](use-cases/common/C1.10-gcp-vpc-subnets-nat.md), [C1.22](use-cases/common/C1.22-gcp-firewall-rules.md), [C1.24](use-cases/common/C1.24-gcp-cloud-sql-private-ip.md), [M1.3](use-cases/mid/M1.3-gcp-private-vm-stack.md), [M1.16](use-cases/mid/M1.16-gcp-least-privilege-service-accounts.md), [M1.19](use-cases/mid/M1.19-gcp-web-stack-cloud-sql.md), [H1.16](use-cases/heavy/H1.16-gcp-organization-landing-zone.md) |
+| Give a team a namespace, quota, RBAC, network policies and a workload on Kubernetes | [kubernetes/](kubernetes/README.md) — [C1.11](use-cases/common/C1.11-kubernetes-namespace-rbac.md), [C1.21](use-cases/common/C1.21-kubernetes-network-policy.md), [C1.26](use-cases/common/C1.26-kubernetes-workload-service.md), [M1.4](use-cases/mid/M1.4-kubernetes-app-platform.md), [M1.18](use-cases/mid/M1.18-kubernetes-ingress-tls-app.md), [H1.12](use-cases/heavy/H1.12-kubernetes-fleet-baseline.md) |
 | Install ingress-nginx or cert-manager with Helm | [helm/](helm/README.md) — [C1.12](use-cases/common/C1.12-helm-release.md), [M1.5](use-cases/mid/M1.5-helm-ingress-and-certificates.md) |
-| Run containers on a local Docker host | [docker/](docker/README.md) — [C1.13](use-cases/common/C1.13-docker-network-container.md), [M1.6](use-cases/mid/M1.6-docker-web-cache-stack.md) |
-| Manage DNS, TLS, WAF or publish a private origin through Cloudflare | [cloudflare/](cloudflare/README.md) — [C1.14](use-cases/common/C1.14-cloudflare-dns-tls.md), [M1.9](use-cases/mid/M1.9-cloudflare-edge-hardening.md), [M1.15](use-cases/mid/M1.15-cloudflare-tunnel-private-origins.md), [H1.14](use-cases/heavy/H1.14-multi-zone-edge-baseline.md) |
-| Harden GitHub repositories, branches and teams | [github/](github/README.md) — [C1.15](use-cases/common/C1.15-github-repo-hardening.md), [M1.8](use-cases/mid/M1.8-github-org-guardrails.md) |
+| Run containers on a local Docker host or build an image with Terraform | [docker/](docker/README.md) — [C1.13](use-cases/common/C1.13-docker-network-container.md), [C1.25](use-cases/common/C1.25-docker-build-image.md), [M1.6](use-cases/mid/M1.6-docker-web-cache-stack.md) |
+| Manage DNS, TLS, WAF or publish a private origin through Cloudflare | [cloudflare/](cloudflare/README.md) — [C1.14](use-cases/common/C1.14-cloudflare-dns-tls.md), [C1.27](use-cases/common/C1.27-cloudflare-waf-custom-rules.md), [M1.9](use-cases/mid/M1.9-cloudflare-edge-hardening.md), [M1.15](use-cases/mid/M1.15-cloudflare-tunnel-private-origins.md), [H1.14](use-cases/heavy/H1.14-multi-zone-edge-baseline.md) |
+| Harden GitHub repositories, branches and teams, or federate CI to AWS, GCP and Azure | [github/](github/README.md) — [C1.15](use-cases/common/C1.15-github-repo-hardening.md), [M1.8](use-cases/mid/M1.8-github-org-guardrails.md), [M1.7](use-cases/mid/M1.7-github-actions-oidc-keyless-cicd.md), [H1.17](use-cases/heavy/H1.17-multi-cloud-oidc-federation.md) |
 | Manage Grafana data sources, dashboards and alerts as code | [grafana/](grafana/README.md) — [C1.16](use-cases/common/C1.16-grafana-datasource-dashboard.md), [M1.10](use-cases/mid/M1.10-grafana-observability-as-code.md), [H1.13](use-cases/heavy/H1.13-observability-platform-as-code.md) |
 | Bootstrap remote state before anything else | [C1.6](use-cases/common/C1.6-remote-state-backend-bootstrap.md) and each provider's `backend.tf.example` |
 | Write tests for a module without cloud credentials | [terraform-core/docs/06-testing.md](terraform-core/docs/06-testing.md) and the `tests/*.tftest.hcl` files inside `aws/modules/s3-bucket`, `aws/modules/security-group`, `aws/modules/alb`, `aws/modules/iam-role`, `gcp/modules/gcs-bucket`, `gcp/modules/firewall-rules`, `azure/modules/log-analytics`, `kubernetes/modules/namespace`, `kubernetes/modules/network-policy` and `cloudflare/modules/dns-record` |
-| Standardise an organisation: accounts, CI drift detection, policy, cost, DR | [use-cases/heavy/](use-cases/README.md) — [H1.1](use-cases/heavy/H1.1-aws-multi-account-organization-baseline.md) onward |
+| Standardise an organisation: accounts, landing zones, CI drift detection, policy, cost, DR | [use-cases/heavy/](use-cases/README.md) — [H1.1](use-cases/heavy/H1.1-aws-multi-account-organization-baseline.md) onward, including [H1.15](use-cases/heavy/H1.15-azure-multi-subscription-landing-zone.md), [H1.16](use-cases/heavy/H1.16-gcp-organization-landing-zone.md) and [H1.17](use-cases/heavy/H1.17-multi-cloud-oidc-federation.md) |
 | See every recipe with its ID, focus and provider | [use-cases/README.md](use-cases/README.md) |
 
 ## Quick start
@@ -138,7 +138,7 @@ The same checks run in [.github/workflows/terraform.yml](.github/workflows/terra
 
 Checks that ran while this pack was built (all offline, no cloud account contacted):
 
-- `tools/validate.mjs` static checks: 10 provider folders, 42 modules, 56 example roots (module `examples/basic` plus provider-level examples), 53 use cases indexed, zero errors and zero warnings.
+- `tools/validate.mjs` static checks: 10 provider folders, 42 modules, 56 example roots (module `examples/basic` plus provider-level examples), 63 use cases indexed, zero errors and zero warnings.
 - `tools/validate.mjs` full run with Terraform 1.17.3: `terraform fmt -check -recursive` clean, 98/98 roots passed `terraform init -backend=false` + `terraform validate`, and 11/11 `terraform test` suites passed (54 run blocks).
 - `tools/check-links.mjs`: every relative link in every Markdown file resolves to an existing file (zero broken links).
 - `tools/lint-markdown.mjs`: every Markdown file passes the hygiene checks.
@@ -157,7 +157,7 @@ Checks that did **not** run, by design or by environment:
 ## Documentation index
 
 - [terraform-core/README.md](terraform-core/README.md) - language, state, module design, pinning, testing and CI chapters; `standard-tags` module and five examples.
-- [use-cases/README.md](use-cases/README.md) - tier table, full 53-file index, how to run a use case, provider coverage map.
+- [use-cases/README.md](use-cases/README.md) - tier table, full 63-file index, how to run a use case, provider coverage map.
 - Provider guides: [aws](aws/README.md), [azure](azure/README.md), [gcp](gcp/README.md), [kubernetes](kubernetes/README.md), [helm](helm/README.md), [docker](docker/README.md), [cloudflare](cloudflare/README.md), [github](github/README.md), [grafana](grafana/README.md).
 - Core chapters: [01 - Language fundamentals](terraform-core/docs/01-language-fundamentals.md), [02 - State and backends](terraform-core/docs/02-state-and-backends.md), [03 - Workspaces vs per-env](terraform-core/docs/03-workspaces-vs-per-env.md), [04 - Module design](terraform-core/docs/04-module-design.md), [05 - Provider and version pinning](terraform-core/docs/05-provider-and-version-pinning.md), [06 - Testing](terraform-core/docs/06-testing.md), [07 - CI patterns](terraform-core/docs/07-ci-patterns.md).
 - Project files: [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md), [LICENSE](LICENSE) - MIT, Copyright (c) 2026 Andre Kurnia.

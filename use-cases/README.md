@@ -8,15 +8,15 @@ Every snippet uses placeholder values (`<ACCOUNT_ID>`, `<PROJECT_ID>`, `example.
 
 | Tier | Folder | Files | Purpose | Start here if... |
 | --- | --- | --- | --- | --- |
-| Common | [common/](common/) | 23 | One module or two, single provider, ten-minute read | You are new to the module or want the smallest working call |
-| Mid | [mid/](mid/) | 16 | Several modules composed into a stack, usually a runnable example root | You want a realistic stack with its own root, outputs and verification |
-| Heavy | [heavy/](heavy/) | 14 | Cross-cutting architecture: organizations, CI/CD, state, policy, DR, cost, edge | You are standardising a platform across accounts, clusters or zones |
+| Common | [common/](common/) | 27 | One module or two, single provider, ten-minute read | You are new to the module or want the smallest working call |
+| Mid | [mid/](mid/) | 19 | Several modules composed into a stack, usually a runnable example root | You want a realistic stack with its own root, outputs and verification |
+| Heavy | [heavy/](heavy/) | 17 | Cross-cutting architecture: organizations, CI/CD, state, policy, DR, cost, edge | You are standardising a platform across accounts, clusters or zones |
 
-Total: 53 use-case files (23 common, 16 mid, 14 heavy).
+Total: 63 use-case files (27 common, 19 mid, 17 heavy).
 
 ## Index
 
-### Common (23)
+### Common (27)
 
 | ID | File | Focus | Primary provider |
 | --- | --- | --- | --- |
@@ -43,8 +43,12 @@ Total: 53 use-case files (23 common, 16 mid, 14 heavy).
 | C1.21 | [common/C1.21-kubernetes-network-policy.md](common/C1.21-kubernetes-network-policy.md) | Default-deny network policy with DNS egress and explicit allows | Kubernetes |
 | C1.22 | [common/C1.22-gcp-firewall-rules.md](common/C1.22-gcp-firewall-rules.md) | Keyed VPC firewall rules with IAP-only SSH by default | GCP |
 | C1.23 | [common/C1.23-azure-log-analytics-workspace.md](common/C1.23-azure-log-analytics-workspace.md) | Hardened Log Analytics workspace with retention floor and daily cap | Azure |
+| C1.24 | [common/C1.24-gcp-cloud-sql-private-ip.md](common/C1.24-gcp-cloud-sql-private-ip.md) | Private Cloud SQL PostgreSQL with IAM auth and PITR | GCP |
+| C1.25 | [common/C1.25-docker-build-image.md](common/C1.25-docker-build-image.md) | Build a Docker image with Terraform and run it | Docker |
+| C1.26 | [common/C1.26-kubernetes-workload-service.md](common/C1.26-kubernetes-workload-service.md) | Hardened Deployment and ClusterIP Service | Kubernetes |
+| C1.27 | [common/C1.27-cloudflare-waf-custom-rules.md](common/C1.27-cloudflare-waf-custom-rules.md) | Custom WAF ruleset with block, challenge and log actions | Cloudflare |
 
-### Mid (16)
+### Mid (19)
 
 | ID | File | Focus | Primary provider |
 | --- | --- | --- | --- |
@@ -64,8 +68,11 @@ Total: 53 use-case files (23 common, 16 mid, 14 heavy).
 | M1.14 | [mid/M1.14-azure-key-vault-secrets.md](mid/M1.14-azure-key-vault-secrets.md) | Hardened Key Vault with purge protection | Azure |
 | M1.15 | [mid/M1.15-cloudflare-tunnel-private-origins.md](mid/M1.15-cloudflare-tunnel-private-origins.md) | Cloudflare Tunnel for origin with no public IP | Cloudflare |
 | M1.16 | [mid/M1.16-gcp-least-privilege-service-accounts.md](mid/M1.16-gcp-least-privilege-service-accounts.md) | Custom service account, bucket IAM, workload identity | GCP |
+| M1.17 | [mid/M1.17-aws-alb-cloudflare-edge.md](mid/M1.17-aws-alb-cloudflare-edge.md) | Internet-facing ALB behind Cloudflare with strict TLS and WAF | AWS |
+| M1.18 | [mid/M1.18-kubernetes-ingress-tls-app.md](mid/M1.18-kubernetes-ingress-tls-app.md) | Ingress-nginx, cert-manager and NetworkPolicy for a workload | Kubernetes |
+| M1.19 | [mid/M1.19-gcp-web-stack-cloud-sql.md](mid/M1.19-gcp-web-stack-cloud-sql.md) | Private GCP web tier with Cloud SQL on private IP | GCP |
 
-### Heavy (14)
+### Heavy (17)
 
 | ID | File | Focus | Primary provider |
 | --- | --- | --- | --- |
@@ -83,6 +90,9 @@ Total: 53 use-case files (23 common, 16 mid, 14 heavy).
 | H1.12 | [heavy/H1.12-kubernetes-fleet-baseline.md](heavy/H1.12-kubernetes-fleet-baseline.md) | Per-team namespaces, RBAC, quotas, cluster add-ons | Kubernetes |
 | H1.13 | [heavy/H1.13-observability-platform-as-code.md](heavy/H1.13-observability-platform-as-code.md) | Data sources, dashboard folders, alerting as code | Grafana |
 | H1.14 | [heavy/H1.14-multi-zone-edge-baseline.md](heavy/H1.14-multi-zone-edge-baseline.md) | Uniform TLS, proxied DNS and WAF across zones | Cloudflare |
+| H1.15 | [heavy/H1.15-azure-multi-subscription-landing-zone.md](heavy/H1.15-azure-multi-subscription-landing-zone.md) | Management groups, policy assignments, per-subscription stacks | Azure |
+| H1.16 | [heavy/H1.16-gcp-organization-landing-zone.md](heavy/H1.16-gcp-organization-landing-zone.md) | Folders, projects, org policies and baseline modules | GCP |
+| H1.17 | [heavy/H1.17-multi-cloud-oidc-federation.md](heavy/H1.17-multi-cloud-oidc-federation.md) | GitHub Actions OIDC federation to AWS, GCP and Azure | GitHub |
 
 ## How to run a use case
 
@@ -100,13 +110,13 @@ Counted by each file's primary provider (secondary providers mentioned inside a 
 
 | Provider | Common | Mid | Heavy | Total | Where |
 | --- | --- | --- | --- | --- | --- |
-| AWS | 8 | 4 | 7 | 19 | C1.1-C1.6, C1.19, C1.20, M1.1, M1.7, M1.11, M1.12, H1.1, H1.3, H1.4, H1.8-H1.11 |
-| Azure | 4 | 2 | 0 | 6 | C1.7, C1.8, C1.18, C1.23, M1.2, M1.14 (also referenced in H1.8, H1.9, H1.11) |
-| GCP | 3 | 2 | 0 | 5 | C1.9, C1.10, C1.22, M1.3, M1.16 (also referenced in H1.8, H1.9, H1.11) |
-| Kubernetes | 3 | 2 | 1 | 6 | C1.11, C1.12, C1.21, M1.4, M1.5, H1.12 |
-| Docker | 1 | 1 | 0 | 2 | C1.13, M1.6 |
-| Cloudflare | 1 | 2 | 1 | 4 | C1.14, M1.9, M1.15, H1.14 |
-| GitHub | 1 | 1 | 1 | 3 | C1.15, M1.8, H1.5 |
+| AWS | 8 | 5 | 7 | 20 | C1.1-C1.6, C1.19, C1.20, M1.1, M1.7, M1.11, M1.12, M1.17, H1.1, H1.3, H1.4, H1.8-H1.11 |
+| Azure | 4 | 2 | 1 | 7 | C1.7, C1.8, C1.18, C1.23, M1.2, M1.14, H1.15 (also referenced in H1.8, H1.9, H1.11) |
+| GCP | 4 | 3 | 1 | 8 | C1.9, C1.10, C1.22, C1.24, M1.3, M1.16, M1.19, H1.16 (also referenced in H1.8, H1.9, H1.11, H1.17) |
+| Kubernetes | 4 | 3 | 1 | 8 | C1.11, C1.12, C1.21, C1.26, M1.4, M1.5, M1.18, H1.12 |
+| Docker | 2 | 1 | 0 | 3 | C1.13, C1.25, M1.6 |
+| Cloudflare | 2 | 2 | 1 | 5 | C1.14, C1.27, M1.9, M1.15, H1.14 |
+| GitHub | 1 | 1 | 2 | 4 | C1.15, M1.8, H1.5, H1.17 |
 | Grafana | 1 | 1 | 1 | 3 | C1.16, M1.10, H1.13 |
 | terraform-core | 1 | 1 | 3 | 5 | C1.17, M1.13, H1.2, H1.6, H1.7 |
 
